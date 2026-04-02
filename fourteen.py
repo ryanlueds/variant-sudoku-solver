@@ -1,4 +1,5 @@
 from z3 import *
+import time
 
 """
 ------------------------------
@@ -113,12 +114,15 @@ s.add(Sum(*cage)==14)
 
 
 #print (s.check())
+
+start_time = time.time()
 s.check()
 #print (s.model())
 m=s.model()
+print(f"Solved in {time.time() - start_time:.2f}s\n")
 
 for r in range(9):
 	for c in range(9):
-		print(str(m[cells[r][c]]) + " ")
+		print(str(m[cells[r][c]]) + " ", end="")
 	print()
 
